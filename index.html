@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7fb">
+    <title>KasKelas — Keuangan Kelas</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="app-shell" id="app">
+      <aside class="sidebar">
+        <a class="brand" href="#" aria-label="KasKelas beranda" data-page-link="dashboard">
+          <span class="brand-mark">K</span>
+          <span><strong>KasKelas</strong><small>Keuangan kelas</small></span>
+        </a>
+        <div class="nav-label">MENU UTAMA</div>
+        <nav class="navigation" aria-label="Navigasi utama">
+          <button class="nav-item active" type="button" data-page="dashboard"><span class="nav-icon">⌂</span>Dashboard</button>
+          <button class="nav-item" type="button" data-page="kas"><span class="nav-icon">▤</span>Kas mingguan</button>
+          <button class="nav-item" type="button" data-page="transaksi"><span class="nav-icon">↔</span>Transaksi</button>
+          <button class="nav-item" type="button" data-page="laporan"><span class="nav-icon">▥</span>Laporan bulanan</button>
+          <button class="nav-item" type="button" data-page="siswa"><span class="nav-icon">♙</span>Data siswa</button>
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="class-card"><span class="class-icon">✦</span><div><strong>Kelas 7A</strong><small>Tahun ajaran 2026/2027</small></div></div>
+          <p>Data kelas dibaca dari Supabase.</p>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div class="mobile-brand"><span class="brand-mark">K</span><strong>KasKelas</strong></div>
+          <div class="breadcrumb">Keuangan kelas <span>/</span> <strong id="breadcrumb-current">Dashboard</strong></div>
+          <div class="topbar-right"><span class="today-dot"></span><span id="today-label"></span><div id="auth-controls"></div></div>
+        </header>
+        <section class="page-content" id="page-content" aria-live="polite"></section>
+        <footer class="footer">KasKelas <span>•</span> Pencatatan kas yang rapi dan transparan</footer>
+      </main>
+    </div>
+    <dialog id="manager-login-dialog" aria-labelledby="manager-login-title">
+      <form class="login-form" id="manager-login-form">
+        <h2 id="manager-login-title">Masuk sebagai bendahara</h2>
+        <p>Gunakan akun yang telah didaftarkan oleh pengelola.</p>
+        <div class="field"><label for="manager-email">Email</label><input id="manager-email" name="email" type="email" autocomplete="username" required></div>
+        <div class="field"><label for="manager-password">Kata sandi</label><input id="manager-password" name="password" type="password" autocomplete="current-password" required></div>
+        <div class="login-actions">
+          <button class="btn btn-secondary" type="button" data-close-login>Batal</button>
+          <button class="btn btn-primary" type="submit">Masuk</button>
+        </div>
+      </form>
+    </dialog>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
